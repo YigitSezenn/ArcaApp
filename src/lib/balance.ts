@@ -58,4 +58,18 @@ export function onBalanceChange(listener: (value: number) => void): () => void {
   const sub = DeviceEventEmitter.addListener(BALANCE_UPDATED_EVENT, listener);
   return () => sub.remove();
 }
+/** Bakiyeyi siler ve dinleyenlere 0 gönderir. */
+export async function clearBalance():Promise<void>
+{
+  await AsyncStorage.removeItem(BALANCE_KEY);
+  DeviceEventEmitter.emit(BALANCE_UPDATED_EVENT,0);
+}
+/** Tüm harcamaları siler ve listeyi dinleyenlere boş liste gönderir. */
+export async function clearExpenditures():Promise<void>
+{
+  await AsyncStorage.removeItem(EXPENDITURES_KEY);
+
+  DeviceEventEmitter.emit(Ependiture_EVENT, []);
+}
+
 
